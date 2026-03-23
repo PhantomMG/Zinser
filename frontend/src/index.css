@@ -1,0 +1,75 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { @apply transition-colors duration-150; }
+
+  body {
+    @apply bg-slate-50 text-slate-900 antialiased;
+    @apply dark:bg-[#0f1117] dark:text-slate-100;
+  }
+
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { @apply bg-transparent; }
+  ::-webkit-scrollbar-thumb { @apply bg-slate-300 rounded-full dark:bg-slate-600; }
+}
+
+@layer components {
+  .card {
+    @apply bg-white rounded-2xl shadow-card border border-slate-100 p-5;
+    @apply dark:bg-[#1a1d27] dark:border-slate-800 dark:shadow-card-dark;
+  }
+
+  .card-glass {
+    @apply bg-white/70 backdrop-blur-md rounded-2xl border border-white/60 shadow-card p-5;
+    @apply dark:bg-slate-800/50 dark:border-slate-700/50;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl font-medium text-sm
+           transition-all duration-150 active:scale-[0.97] cursor-pointer select-none;
+  }
+
+  .btn-primary {
+    @apply bg-brand-600 text-white hover:bg-brand-700 shadow-sm shadow-brand-600/20;
+    @apply dark:bg-brand-500 dark:hover:bg-brand-600;
+  }
+
+  .btn-danger {
+    @apply bg-red-500 text-white hover:bg-red-600;
+  }
+
+  .btn-ghost {
+    @apply bg-slate-100 text-slate-600 hover:bg-slate-200;
+    @apply dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700;
+  }
+
+  .btn-icon {
+    @apply w-8 h-8 p-0 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100;
+    @apply dark:hover:text-slate-300 dark:hover:bg-slate-800;
+  }
+
+  .field {
+    @apply block w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm
+           placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500/40 focus:border-brand-500
+           transition-all duration-150;
+    @apply dark:bg-slate-800 dark:border-slate-700 dark:text-slate-100 dark:placeholder:text-slate-500
+           dark:focus:border-brand-400 dark:focus:ring-brand-400/30;
+  }
+
+  .label {
+    @apply block text-xs font-medium text-slate-500 mb-1.5 dark:text-slate-400;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-2 py-0.5 rounded-lg text-xs font-medium;
+  }
+
+  .divider {
+    @apply border-t border-slate-100 dark:border-slate-800;
+  }
+}
+
+input, select, textarea { @apply field; }
